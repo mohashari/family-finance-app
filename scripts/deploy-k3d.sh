@@ -1,6 +1,9 @@
 #!/bin/bash
 set -e
 
+# Disable BuildKit if standard docker builds fail with IPv6 network/pull timeouts
+export DOCKER_BUILDKIT=0
+
 CLUSTER_NAME="finance-cluster"
 
 echo "=========================================="

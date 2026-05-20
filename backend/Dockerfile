@@ -1,13 +1,18 @@
-FROM node:18-alpine
+FROM node:20-alpine
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --omit=dev
+# Install all dependencies (including devDependencies like Tailwind/PostCSS) to build the app
+RUN npm install
 
 COPY . .
 
+# Build the Next.js app
 RUN npm run build
+
+# Prune devDependencies to keep the production image clean and minimal
+RUN npm prune --omit=dev
 
 ENV NODE_ENV=production
 ENV PORT=3001
